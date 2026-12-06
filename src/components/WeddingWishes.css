@@ -1,7 +1,12 @@
 
-/* =====================================
-   WEDDING WISHES SECTION
-   ===================================== */
+/* =========================================
+   WEDDING WISHES — PANDJI & AGUNG
+   Elegant, Minimal & Mobile Friendly
+   ========================================= */
+
+/* =========================================
+   SECTION
+   ========================================= */
 
 .wishes-section {
   background: #e9e4db;
@@ -9,7 +14,9 @@
   padding: 110px 24px;
 }
 
-/* HEADER */
+/* =========================================
+   MAIN HEADING
+   ========================================= */
 
 .wishes-heading {
   text-align: center;
@@ -40,13 +47,16 @@
   font-size: 16px;
 }
 
-/* FORM CONTAINER */
+/* =========================================
+   FORM CONTAINER
+   ========================================= */
 
 .wishes-form-container {
   width: 100%;
   max-width: 650px;
   margin: 0 auto;
   padding: 45px;
+  box-sizing: border-box;
 
   background: #f4f0e8;
   border: 1px solid #c8c2b7;
@@ -70,7 +80,9 @@
   color: #77756e;
 }
 
-/* INPUTS */
+/* =========================================
+   FORM INPUTS
+   ========================================= */
 
 .wishes-form {
   display: flex;
@@ -94,6 +106,7 @@
 .wishes-form-group select,
 .wishes-form-group textarea {
   width: 100%;
+  box-sizing: border-box;
   padding: 15px;
 
   background: #fffdf9;
@@ -121,7 +134,9 @@
   line-height: 1.7;
 }
 
-/* BUTTON */
+/* =========================================
+   SUBMIT BUTTON
+   ========================================= */
 
 .wishes-submit-button {
   display: flex;
@@ -143,13 +158,24 @@
   text-transform: uppercase;
 
   cursor: pointer;
-  transition: 0.3s ease;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .wishes-submit-button:hover {
   background: #77756e;
   border-color: #77756e;
 }
+
+.wishes-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   SUCCESS / ERROR MESSAGE
+   ========================================= */
 
 .wishes-success {
   display: flex;
@@ -160,19 +186,26 @@
   color: #4f7257;
   font-size: 13px;
   text-align: center;
+  line-height: 1.6;
 }
 
-/* WISHES LIST */
+.wishes-success[role="alert"] {
+  color: #805b50;
+}
+
+/* =========================================
+   MESSAGES OF LOVE — CONTAINER
+   ========================================= */
 
 .wishes-list-container {
   width: 100%;
   max-width: 650px;
-  margin: 75px auto 0;
+  margin: 65px auto 0;
 }
 
 .wishes-list-heading {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
 .wishes-list-heading > svg {
@@ -182,68 +215,138 @@
 
 .wishes-list-heading h3 {
   font-family: Georgia, serif;
-  font-size: 34px;
+  font-size: clamp(28px, 5vw, 36px);
   font-weight: 400;
   margin: 10px 0;
 }
 
 .wishes-list-heading p {
   font-size: 12px;
+  letter-spacing: 1px;
   color: #77756e;
 }
+
+/* =========================================
+   SCROLLABLE WISHES LIST
+   ========================================= */
 
 .wishes-list {
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  max-height: 500px;
+  gap: 0;
+
+  width: 100%;
+  max-height: 360px;
+  min-height: 0;
+  box-sizing: border-box;
+
+  padding: 0 16px;
+
   overflow-y: auto;
-  padding-right: 5px;
+  overflow-x: hidden;
+
+  background: rgba(244, 240, 232, 0.75);
+  border: 1px solid #c8c2b7;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: #aaa396 transparent;
 }
 
-/* WISH CARD */
+/* CUSTOM SCROLLBAR */
+
+.wishes-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.wishes-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wishes-list::-webkit-scrollbar-thumb {
+  background: #aaa396;
+  border-radius: 10px;
+}
+
+/* =========================================
+   WISH CARD — COMPACT DESIGN
+   ========================================= */
 
 .wishes-card {
-  padding: 25px;
-  background: #f4f0e8;
-  border: 1px solid #c8c2b7;
+  flex-shrink: 0;
+  min-width: 0;
+
+  padding: 22px 4px;
+
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(120, 113, 102, 0.25);
 }
+
+.wishes-card:last-child {
+  border-bottom: none;
+}
+
+/* CARD HEADER */
 
 .wishes-card-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 12px;
 }
 
+/* GUEST NAME */
+
 .wishes-card h4 {
+  flex: 1;
+  min-width: 0;
+
   font-family: Georgia, serif;
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 400;
+  line-height: 1.4;
   margin: 0;
+
   overflow-wrap: anywhere;
 }
 
+/* WISH MESSAGE */
+
 .wishes-card > p {
   font-size: 13px;
-  line-height: 1.9;
-  margin: 18px 0;
+  line-height: 1.8;
+  margin: 12px 0;
+
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
+/* DATE */
+
 .wishes-card small {
+  display: block;
   font-size: 11px;
+  line-height: 1.5;
   color: #77756e;
 }
 
-/* ATTENDANCE BADGES */
+/* =========================================
+   ATTENDANCE BADGES
+   ========================================= */
 
 .attendance-badge {
-  padding: 6px 11px;
+  flex-shrink: 0;
+
+  padding: 6px 10px;
+
   font-size: 10px;
-  letter-spacing: 0.5px;
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
 }
 
 .attending {
@@ -256,16 +359,19 @@
   color: #805b50;
 }
 
-/* EMPTY STATE */
+/* =========================================
+   EMPTY / LOADING STATE
+   ========================================= */
 
 .wishes-empty {
-  padding: 50px 25px;
+  padding: 45px 20px;
   text-align: center;
-  background: #f4f0e8;
-  border: 1px solid #c8c2b7;
+  background: transparent;
+  border: none;
 }
 
 .wishes-empty svg {
+  display: block;
   margin: 0 auto 15px;
   color: #77756e;
 }
@@ -275,9 +381,12 @@
   font-style: italic;
   color: #77756e;
   font-size: 15px;
+  line-height: 1.7;
 }
 
-/* MOBILE RESPONSIVE */
+/* =========================================
+   MOBILE RESPONSIVE
+   ========================================= */
 
 @media (max-width: 768px) {
   .wishes-section {
@@ -288,6 +397,14 @@
     margin-bottom: 45px;
   }
 
+  .wishes-heading h2 {
+    font-size: clamp(36px, 9vw, 46px);
+  }
+
+  .wishes-heading span {
+    font-size: 14px;
+  }
+
   .wishes-form-container {
     padding: 30px 20px;
   }
@@ -296,14 +413,46 @@
     font-size: 30px;
   }
 
+  .wishes-form {
+    gap: 20px;
+  }
+
   .wishes-list-container {
-    margin-top: 55px;
+    margin-top: 50px;
+  }
+
+  .wishes-list-heading {
+    margin-bottom: 22px;
+  }
+
+  .wishes-list {
+    max-height: 320px;
+    padding: 0 12px;
   }
 
   .wishes-card {
-    padding: 20px;
+    padding: 18px 2px;
+  }
+
+  .wishes-card h4 {
+    font-size: 17px;
+  }
+
+  .wishes-card > p {
+    font-size: 13px;
+    line-height: 1.75;
+    margin: 10px 0;
+  }
+
+  .attendance-badge {
+    padding: 5px 8px;
+    font-size: 10px;
   }
 }
+
+/* =========================================
+   SMALL PHONES
+   ========================================= */
 
 @media (max-width: 380px) {
   .wishes-section {
@@ -313,5 +462,132 @@
 
   .wishes-form-container {
     padding: 25px 15px;
+  }
+
+  .wishes-list {
+    padding: 0 10px;
+  }
+
+  .wishes-card h4 {
+    font-size: 16px;
+  }
+
+  .wishes-card-header {
+    gap: 8px;
+  }
+}
+
+
+/* =========================================
+   MESSAGES OF LOVE — DARK ELEGANT THEME
+   ========================================= */
+
+/* Kotak daftar ucapan */
+.wishes-list {
+  background: rgba(35, 34, 33, 0.78);
+  border: 1px solid rgba(245, 240, 232, 0.28);
+
+  border-radius: 8px;
+
+  padding: 0 20px;
+
+  max-height: 360px;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  color: #f7f3ed;
+
+  scrollbar-width: thin;
+  scrollbar-color: #a6a198 transparent;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Setiap pesan */
+.wishes-card {
+  background: transparent;
+  border: none;
+
+  border-bottom: 1px solid rgba(245, 240, 232, 0.2);
+
+  padding: 22px 4px;
+}
+
+.wishes-card:last-child {
+  border-bottom: none;
+}
+
+/* Nama pengirim */
+.wishes-card h4 {
+  color: #f7f3ed;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Isi pesan */
+.wishes-card > p {
+  color: #eeeae4;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 12px 0;
+}
+
+/* Tanggal */
+.wishes-card small {
+  color: #c9c3ba;
+  font-size: 11px;
+}
+
+/* Badge status */
+.attendance-badge.attending {
+  background: #dde5da;
+  color: #425c47;
+}
+
+.attendance-badge.not-attending {
+  background: #e9ded9;
+  color: #805b50;
+}
+
+/* Empty state */
+.wishes-list .wishes-empty {
+  background: transparent;
+  border: none;
+}
+
+.wishes-list .wishes-empty p {
+  color: #eeeae4;
+}
+
+/* Scrollbar */
+.wishes-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.wishes-list::-webkit-scrollbar-thumb {
+  background: rgba(220, 213, 203, 0.55);
+  border-radius: 10px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .wishes-list {
+    max-height: 320px;
+    padding: 0 14px;
+    border-radius: 6px;
+  }
+
+  .wishes-card {
+    padding: 18px 2px;
+  }
+
+  .wishes-card h4 {
+    font-size: 17px;
+  }
+
+  .wishes-card > p {
+    font-size: 13px;
   }
 }
