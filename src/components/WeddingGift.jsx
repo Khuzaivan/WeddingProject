@@ -3,21 +3,28 @@ import { useState } from "react";
 import { Gift, Copy, Check } from "lucide-react";
 import "./WeddingGift.css";
 
-const demoGift = {
-  bank: "BANK CONTOH",
-  number: "DEMO-ONLY",
-  holder: "Nama Pemilik Rekening (Demo)",
-};
+const gifts = [
+  {
+    bank: "BRI",
+    number: "0104-01070193508",
+    holder: "AGUNG RAYA",
+  },
+  {
+    bank: "Bank Mandiri",
+    number: "1770016948686",
+    holder: "PANDJI NOERYANDIZNA",
+  },
+];
 
 function WeddingGift() {
-  const [copied, setCopied] = useState(false);
+  const [copiedNumber, setCopiedNumber] = useState(null);
 
-  async function copyNumber() {
+  async function copyNumber(number) {
     try {
-      await navigator.clipboard.writeText(demoGift.number);
-      setCopied(true);
+      await navigator.clipboard.writeText(number);
+      setCopiedNumber(number);
     } catch {
-      setCopied(false);
+      setCopiedNumber(null);
       window.alert("Gagal menyalin. Coba lagi.");
     }
   }
@@ -40,26 +47,28 @@ function WeddingGift() {
         we have provided the following information.
       </p>
 
-      <div className="gift-card">
-        <p className="gift-bank">{demoGift.bank}</p>
+      {gifts.map((gift) => {
+        const copied = copiedNumber === gift.number;
 
-        <h3>{demoGift.number}</h3>
+        return (
+          <div className="gift-card" key={gift.number}>
+            <p className="gift-bank">{gift.bank}</p>
 
-        <p>{demoGift.holder}</p>
+            <h3>{gift.number}</h3>
 
-        <button
-          type="button"
-          className="gift-copy-button"
-          onClick={copyNumber}
-        >
-          {copied ? <Check size={16} /> : <Copy size={16} />}
-          {copied ? "Copied!" : "Copy Number"}
-        </button>
-      </div>
+            <p>{gift.holder}</p>
 
-      <p className="gift-note">
-        Demo only — no real bank account is connected.
-      </p>
+            <button
+              type="button"
+              className="gift-copy-button"
+              onClick={() => copyNumber(gift.number)}
+            >
+              {copied ? <Check size={16} /> : <Copy size={16} />}
+              {copied ? "Copied!" : "Copy Number"}
+            </button>
+          </div>
+        );
+      })}
     </section>
   );
 }

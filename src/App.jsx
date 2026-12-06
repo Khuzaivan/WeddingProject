@@ -24,8 +24,9 @@ import "./App.css";
 // CONFIGURATION
 // =========================================
 
-const MUSIC_PATH = "/music/Tulus.mp3";
+const MUSIC_PATH = "/music/Still The One.mp3";
 const MUSIC_VOLUME = 0.45;
+const MUSIC_START_TIME = 15;
 const COVER_FALLBACK_MS = 2000;
 
 function App() {
@@ -39,8 +40,48 @@ function App() {
   const audioRef = useRef(null);
   const openingRef = useRef(false);
 
+  // Musik hanya disetel ke detik 16 satu kali
+  const musicStartAppliedRef = useRef(false);
+
+  // Auto pause / resume
   const shouldResumeRef = useRef(false);
   const pausedByVisibilityRef = useRef(false);
+
+  // =========================================
+  // SET INITIAL MUSIC POSITION
+  // =========================================
+
+  function setInitialMusicPosition() {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    // Jangan ulangi seek setelah berhasil.
+    if (musicStartAppliedRef.current) return;
+
+    // Tunggu metadata agar durasi lagu diketahui.
+    if (audio.readyState < 1) return;
+
+    try {
+      // Pastikan waktu mulai tidak melebihi
+      // durasi lagu yang tersedia.
+      const startTime = Number.isFinite(audio.duration)
+        ? Math.min(
+            MUSIC_START_TIME,
+            Math.max(0, audio.duration - 0.1)
+          )
+        : MUSIC_START_TIME;
+
+      audio.currentTime = startTime;
+
+      musicStartAppliedRef.current = true;
+    } catch (error) {
+      console.warn(
+        "Gagal mengatur waktu awal musik:",
+        error
+      );
+    }
+  }
 
   // =========================================
   // AUTO PAUSE / RESUME MUSIC
@@ -53,13 +94,14 @@ function App() {
       if (!audio) return;
       if (pausedByVisibilityRef.current) return;
 
-      // Ingat apakah musik sedang dimainkan.
+      // Catat status musik saat tab ditinggalkan.
       shouldResumeRef.current = !audio.paused;
 
       pausedByVisibilityRef.current = true;
 
-      // Jangan reset currentTime.
+      // Pause TANPA reset currentTime.
       audio.pause();
+
       setIsPlaying(false);
     }
 
@@ -72,15 +114,14 @@ function App() {
         return;
       }
 
-      // Cegah resume berulang dari pageshow.
       if (!pausedByVisibilityRef.current) {
         return;
       }
 
       pausedByVisibilityRef.current = false;
 
-      // Kalau sebelumnya pause manual,
-      // tidak perlu diputar otomatis.
+      // Jika sebelumnya pause manual,
+      // tidak perlu melanjutkan otomatis.
       if (!shouldResumeRef.current) {
         return;
       }
@@ -170,6 +211,11 @@ function App() {
 
     audio.volume = MUSIC_VOLUME;
 
+    // Atur detik awal hanya sekali.
+    // Jika metadata belum tersedia,
+    // onLoadedMetadata akan mengaturnya.
+    setInitialMusicPosition();
+
     try {
       const playPromise = audio.play();
 
@@ -184,7 +230,11 @@ function App() {
         });
       }
     } catch (error) {
-      console.warn("Audio error:", error);
+      console.warn(
+        "Audio error:",
+        error
+      );
+
       setIsPlaying(false);
     }
   }
@@ -200,9 +250,13 @@ function App() {
 
     if (audio.paused) {
       shouldResumeRef.current = false;
+
+      // Lanjut dari posisi terakhir.
       startMusic();
     } else {
       shouldResumeRef.current = false;
+
+      // Pause tanpa reset.
       audio.pause();
     }
   }
@@ -305,7 +359,7 @@ function App() {
     // Hero langsung muncul di belakang clone.
     setIsOpened(true);
 
-    // Musik dimulai dari klik pengguna.
+    // Musik diputar dari klik pengguna.
     startMusic();
   }
 
@@ -321,6 +375,7 @@ function App() {
         src={MUSIC_PATH}
         preload="metadata"
         loop
+        onLoadedMetadata={setInitialMusicPosition}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onEnded={() => setIsPlaying(false)}
@@ -340,9 +395,7 @@ function App() {
 
           {/* MAIN INVITATION */}
           <div className="invitation-layout">
-
             <main className="main-invitation">
-
               <Hero />
 
               <Couple />
@@ -362,7 +415,6 @@ function App() {
 
               {/* SECTION PALING AKHIR */}
               <Closing />
-
             </main>
 
             {/* FLOATING MUSIC BUTTON */}
@@ -390,7 +442,6 @@ function App() {
                 <VolumeX size={20} />
               )}
             </button>
-
           </div>
         </>
       )}
