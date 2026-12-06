@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Heart,
   Send,
@@ -7,85 +7,176 @@ import {
   MessageCircleHeart,
 } from "lucide-react";
 
+import { supabase } from "../lib/supabase";
 import "./WeddingWishes.css";
-
-const STORAGE_KEY = "wedding-demo-wishes";
-
-function loadWishes() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-
-    if (!saved) return [];
-
-    const parsed = JSON.parse(saved);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
 
 function WeddingWishes() {
   const [name, setName] = useState("");
   const [attendance, setAttendance] = useState("");
   const [message, setMessage] = useState("");
 
-  const [wishes, setWishes] = useState(loadWishes);
+  const [wishes, setWishes] = useState([]);
   const [success, setSuccess] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
+  // =========================================
+  // MENGAMBIL UCAPAN DARI DATABASE
+  // =========================================
 
-function handleSubmit(event) {
-  event.preventDefault();
+  async function fetchWishes() {
+    const { data, error } = await supabase
+      .from("wedding_wishes")
+      .select("id, name, attendance, message, created_at")
+      .order("created_at", { ascending: false })
+      .limit(100);
 
-  const cleanName = name.trim();
-  const cleanMessage = message.trim();
+    if (error) {
+      throw error;
+    }
 
-  if (!cleanName || !attendance || !cleanMessage) {
-    alert("Mohon lengkapi semua kolom terlebih dahulu.");
-    return;
+    return data || [];
   }
 
-  const newWish = {
-    id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
-    name: cleanName,
-    attendance: attendance,
-    message: cleanMessage,
-    date: new Date().toISOString(),
-  };
+  useEffect(() => {
+    let active = true;
 
-  const updatedWishes = [newWish, ...wishes];
+    async function loadWishes() {
+      try {
+        const data = await fetchWishes();
 
-  try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(updatedWishes)
-    );
+        if (active) {
+          setWishes(data);
+          setErrorMessage("");
+        }
+      } catch (error) {
+        console.error(
+          "Gagal mengambil ucapan:",
+          error
+        );
 
-    setWishes(updatedWishes);
+        if (active) {
+          setErrorMessage(
+            "Ucapan belum bisa dimuat. Coba refresh halaman."
+          );
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
 
-    setName("");
-    setAttendance("");
-    setMessage("");
-    setSuccess(true);
+    loadWishes();
 
-    alert("Ucapan berhasil dikirim! ❤️");
-  } catch (error) {
-    console.error("Gagal menyimpan ucapan:", error);
+    return () => {
+      active = false;
+    };
+  }, []);
 
-    alert(
-      "Gagal menyimpan ucapan. Periksa pengaturan browser."
-    );
+  // =========================================
+  // MENGIRIM UCAPAN KE DATABASE
+  // =========================================
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    if (submitting) return;
+
+    const cleanName = name.trim();
+    const cleanMessage = message.trim();
+
+    if (!cleanName || !attendance || !cleanMessage) {
+      alert("Mohon lengkapi semua kolom terlebih dahulu.");
+      return;
+    }
+
+    if (cleanName.length > 80 || cleanMessage.length > 500) {
+      alert("Nama atau ucapan terlalu panjang.");
+      return;
+    }
+
+    if (
+      attendance !== "Hadir" &&
+      attendance !== "Tidak Hadir"
+    ) {
+      alert("Pilihan kehadiran tidak valid.");
+      return;
+    }
+
+    setSubmitting(true);
+    setSuccess(false);
+    setErrorMessage("");
+
+    try {
+      const { error } = await supabase
+        .from("wedding_wishes")
+        .insert([
+          {
+            name: cleanName,
+            attendance,
+            message: cleanMessage,
+          },
+        ]);
+
+      if (error) {
+        throw error;
+      }
+
+      setName("");
+      setAttendance("");
+      setMessage("");
+      setSuccess(true);
+
+      // Perbarui daftar setelah berhasil menyimpan
+      try {
+        const updatedWishes = await fetchWishes();
+        setWishes(updatedWishes);
+      } catch (refreshError) {
+        console.error(
+          "Ucapan tersimpan, tetapi daftar gagal diperbarui:",
+          refreshError
+        );
+      }
+
+      alert("Ucapan berhasil dikirim! ❤️");
+    } catch (error) {
+      console.error(
+        "Gagal menyimpan ucapan:",
+        error
+      );
+
+      setErrorMessage(
+        "Gagal mengirim ucapan. Periksa koneksi dan coba lagi."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
-}
 
+  // =========================================
+  // FORMAT TANGGAL
+  // =========================================
 
-  const formatDate = (date) => {
+  function formatDate(date) {
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) {
+      return "";
+    }
+
     return new Intl.DateTimeFormat("id-ID", {
       day: "numeric",
       month: "long",
       year: "numeric",
       timeZone: "Asia/Jakarta",
-    }).format(new Date(date));
-  };
+    }).format(parsedDate);
+  }
+
+  // =========================================
+  // RENDER
+  // =========================================
 
   return (
     <section className="wishes-section" id="wishes">
@@ -190,9 +281,13 @@ function handleSubmit(event) {
           <button
             type="submit"
             className="wishes-submit-button"
+            disabled={submitting}
           >
             <Send size={17} />
-            Send Wishes
+
+            {submitting
+              ? "Sending..."
+              : "Send Wishes"}
           </button>
 
           {success && (
@@ -202,6 +297,12 @@ function handleSubmit(event) {
             >
               <CheckCircle2 size={18} />
               Thank you for your wishes!
+            </p>
+          )}
+
+          {errorMessage && (
+            <p role="alert" className="wishes-success">
+              {errorMessage}
             </p>
           )}
         </form>
@@ -214,11 +315,18 @@ function handleSubmit(event) {
 
           <h3>Messages of Love</h3>
 
-          <p>{wishes.length} Wishes</p>
+          <p>
+            {wishes.length}
+            {wishes.length === 100 ? "+" : ""} Wishes
+          </p>
         </div>
 
         <div className="wishes-list">
-          {wishes.length === 0 ? (
+          {loading ? (
+            <div className="wishes-empty">
+              <p>Loading wishes...</p>
+            </div>
+          ) : wishes.length === 0 ? (
             <div className="wishes-empty">
               <Heart size={25} />
 
@@ -249,7 +357,9 @@ function handleSubmit(event) {
 
                 <p>{wish.message}</p>
 
-                <small>{formatDate(wish.date)}</small>
+                <small>
+                  {formatDate(wish.created_at)}
+                </small>
               </article>
             ))
           )}

@@ -1,4 +1,7 @@
-# Logs
+# =========================================
+# LOGS
+# =========================================
+
 logs
 *.log
 npm-debug.log*
@@ -7,18 +10,68 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
 
-# Editor directories and files
+# =========================================
+# DEPENDENCIES
+# =========================================
+
+node_modules/
+
+
+# =========================================
+# BUILD OUTPUT
+# =========================================
+
+dist/
+dist-ssr/
+
+
+# =========================================
+# ENVIRONMENT VARIABLES
+# =========================================
+
+.env
+.env.local
+.env.*.local
+
+# Jika nanti butuh template environment,
+# file ini tetap boleh masuk GitHub.
+!.env.example
+
+
+# =========================================
+# EDITOR & IDE
+# =========================================
+
 .vscode/*
 !.vscode/extensions.json
-.idea
+
+.idea/
 .DS_Store
+
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+
+# =========================================
+# TEMPORARY FILES
+# =========================================
+
+*.tmp
+*.temp
+*.bak
+
+Thumbs.db
+desktop.ini
+
+
+# =========================================
+# CACHE
+# =========================================
+
+.cache/
+.vite/
+coverage/
