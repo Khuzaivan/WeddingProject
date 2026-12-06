@@ -26,7 +26,7 @@ import "./App.css";
 
 const MUSIC_PATH = "/music/Still The One.mp3";
 const MUSIC_VOLUME = 0.45;
-const MUSIC_START_TIME = 16;
+const MUSIC_START_TIME = 15;
 const COVER_FALLBACK_MS = 2000;
 
 function App() {
