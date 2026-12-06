@@ -1,14 +1,73 @@
-
 import { MailOpen } from "lucide-react";
 
-function Cover({ onOpen }) {
+// =========================================
+// MENGAMBIL NAMA TAMU DARI URL
+// =========================================
+
+function getGuestName() {
+  // Tetap mendukung format lama ?to=
   const params = new URLSearchParams(
     window.location.search
   );
 
-  const guestName =
-    params.get("to")?.trim().slice(0, 100) ||
-    "Tamu Undangan";
+  const queryName = params.get("to")?.trim();
+
+  if (queryName) {
+    return queryName.slice(0, 100);
+  }
+
+  // Format baru: /nama-tamu/
+  const path = window.location.pathname;
+
+  const segments = path
+    .split("/")
+    .filter(Boolean);
+
+  if (segments.length === 0) {
+    return "Tamu Undangan";
+  }
+
+  const slug = segments[segments.length - 1];
+
+  let decodedName;
+
+  try {
+    decodedName = decodeURIComponent(slug);
+  } catch {
+    return "Tamu Undangan";
+  }
+
+  // Ubah tanda hubung menjadi spasi
+  const formattedName = decodedName
+    .replace(/-/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 100);
+
+  if (!formattedName) {
+    return "Tamu Undangan";
+  }
+
+  // Huruf awal tiap kata menjadi kapital
+  return formattedName
+    .split(" ")
+    .map((word) => {
+      if (!word) return "";
+
+      return (
+        word.charAt(0).toLocaleUpperCase("id-ID") +
+        word.slice(1)
+      );
+    })
+    .join(" ");
+}
+
+// =========================================
+// COVER COMPONENT
+// =========================================
+
+function Cover({ onOpen }) {
+  const guestName = getGuestName();
 
   return (
     <section className="invite-cover">
@@ -25,7 +84,6 @@ function Cover({ onOpen }) {
       />
 
       <div className="invite-cover__content">
-
         {/* BAGIAN ATAS */}
         <div className="invite-cover__top">
           <p className="invite-cover__label">
@@ -63,7 +121,6 @@ function Cover({ onOpen }) {
             Open Invitation
           </button>
         </div>
-
       </div>
     </section>
   );
