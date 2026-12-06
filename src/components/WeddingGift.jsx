@@ -3,6 +3,10 @@ import { useState } from "react";
 import { Gift, Copy, Check } from "lucide-react";
 import "./WeddingGift.css";
 
+// =========================================
+// DATA REKENING - TETAP SEPERTI ASLINYA
+// =========================================
+
 const gifts = [
   {
     bank: "BRI",
@@ -19,6 +23,10 @@ const gifts = [
 function WeddingGift() {
   const [copiedNumber, setCopiedNumber] = useState(null);
 
+  // =========================================
+  // COPY ACCOUNT NUMBER
+  // =========================================
+
   async function copyNumber(number) {
     try {
       await navigator.clipboard.writeText(number);
@@ -31,10 +39,13 @@ function WeddingGift() {
 
   return (
     <section className="wedding-gift">
+      {/* HEADING - TIDAK DIUBAH */}
+
       <div className="gift-heading">
         <Gift size={30} strokeWidth={1.2} />
 
         <p>SHARING HAPPINESS</p>
+
         <h2>Wedding Gift</h2>
 
         <span>
@@ -47,28 +58,57 @@ function WeddingGift() {
         we have provided the following information.
       </p>
 
-      {gifts.map((gift) => {
-        const copied = copiedNumber === gift.number;
+      {/* REKENING */}
 
-        return (
-          <div className="gift-card" key={gift.number}>
-            <p className="gift-bank">{gift.bank}</p>
+      <div className="gift-list">
+        {gifts.map((gift) => {
+          const copied = copiedNumber === gift.number;
 
-            <h3>{gift.number}</h3>
+          return (
+            <article className="gift-card" key={gift.number}>
+              <div className="gift-card-content">
+                {/* NAMA PEMILIK */}
 
-            <p>{gift.holder}</p>
+                <p className="gift-holder">
+                  {gift.holder}
+                </p>
 
-            <button
-              type="button"
-              className="gift-copy-button"
-              onClick={() => copyNumber(gift.number)}
-            >
-              {copied ? <Check size={16} /> : <Copy size={16} />}
-              {copied ? "Copied!" : "Copy Number"}
-            </button>
-          </div>
-        );
-      })}
+                {/* BANK DAN NOMOR REKENING */}
+
+                <div className="gift-account">
+                  <p className="gift-bank">
+                    {gift.bank}
+                  </p>
+
+                  <p className="gift-number">
+                    {gift.number}
+                  </p>
+                </div>
+
+                {/* COPY BUTTON */}
+
+                <button
+                  type="button"
+                  className="gift-copy-button"
+                  onClick={() => copyNumber(gift.number)}
+                  aria-label={
+                    copied
+                      ? `Nomor rekening ${gift.bank} berhasil disalin`
+                      : `Salin nomor rekening ${gift.bank}`
+                  }
+                  title={copied ? "Copied!" : "Copy Number"}
+                >
+                  {copied ? (
+                    <Check size={20} strokeWidth={1.7} />
+                  ) : (
+                    <Copy size={20} strokeWidth={1.7} />
+                  )}
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </section>
   );
 }

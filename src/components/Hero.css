@@ -378,3 +378,26 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =========================================
+   NAIKKAN HANYA 3 ELEMEN UTAMA HERO
+   ========================================= */
+
+/* THE WEDDING OF */
+.wedding-hero__label {
+  position: relative;
+  top: -190px;
+}
+
+/* INISIAL P A */
+.wedding-hero__initials {
+  position: relative;
+  top: -180px;
+}
+
+/* TANGGAL PERNIKAHAN */
+.wedding-hero__date {
+  position: relative;
+  top: -195px;
+}
