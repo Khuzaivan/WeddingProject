@@ -1,4 +1,3 @@
-
 import { MapPin, CalendarDays } from "lucide-react";
 import { wedding } from "../data/wedding";
 import "./WeddingEvents.css";

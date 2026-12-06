@@ -20,14 +20,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 const photos = [
   "/images/gallery-8.jpeg",
-  "/images/gallery-2.jpeg",
+  "/images/gallery-3.jpeg",
   "/images/gallery-7.jpeg",
   "/images/gallery-4.jpeg",
   "/images/gallery-5.jpeg",
   "/images/gallery-6.jpeg",
-  "/images/gallery-1.jpeg",
-  "/images/gallery-3.jpeg",
+  "/images/gallery-2.jpeg",
   "/images/gallery-9.jpeg",
+  "/images/gallery-1.jpeg",
   "/images/hero.jpeg",
 ];
 

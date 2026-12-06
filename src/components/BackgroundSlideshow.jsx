@@ -11,7 +11,7 @@ import "./BackgroundSlideshow.css";
 const BACKGROUND_IMAGES = [
   "/images/gallery-4.jpeg",
   "/images/gallery-2.jpeg",
-  "/images/gallery-5.jpeg",
+  "/images/gallery-3.jpeg",
 ];
 
 // Waktu setiap foto ditampilkan

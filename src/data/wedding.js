@@ -42,7 +42,7 @@ export const wedding = {
     {
       title: "Akad Nikah",
       time: "08.00 - Selesai",
-      venue: "GOR Seda Sakti",
+      venue: "GOR Seda Sakti Lumbung",
       address: "Lumbung Jl. Raya Kawali-Panjalu, Lumbung, Kec. Lumbung, Kabupaten Ciamis ",
       mapsUrl:
         "https://maps.app.goo.gl/US7QFbtPp4R2Gut37",
@@ -50,7 +50,7 @@ export const wedding = {
     {
       title: "Resepsi",
       time: "11.00 - 14.00 WIB",
-      venue: "GOR Seda Sakti",
+      venue: "GOR Seda Sakti Lumbung",
       address: "Lumbung Jl. Raya Kawali-Panjalu, Lumbung, Kec. Lumbung, Kabupaten Ciamis ",
       mapsUrl:
         "https://maps.app.goo.gl/US7QFbtPp4R2Gut37",
